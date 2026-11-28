@@ -1,5 +1,5645 @@
-<h1>  hello kic mba 2..... from dmp   </h1>
 
 
-<h1>  amish is girl who make a tharu cultural based food website ....   </h1>
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#211812">
+
+<title>blooms_coffee | Himalayan Coffee Experience</title>
+
+<!-- GOOGLE FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<!-- JQUERY -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* =====================================================
+   01. GLOBAL SETTINGS
+===================================================== */
+
+:root {
+
+    --dark: #211812;
+
+    --dark-light: #30231b;
+
+    --brown: #593b29;
+
+    --coffee: #79543a;
+
+    --coffee-light: #a77b56;
+
+    --gold: #c8a36a;
+
+    --cream: #f5eee3;
+
+    --cream-light: #fffaf2;
+
+    --white: #ffffff;
+
+    --muted: #a99b8b;
+
+    --green: #52644b;
+
+    --border: rgba(200,163,106,.25);
+
+    --shadow: 0 15px 45px rgba(0,0,0,.12);
+
+    --heading: 'Playfair Display', serif;
+
+    --body: 'DM Sans', sans-serif;
+
+    --script: 'Great Vibes', cursive;
+
+}
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+html {
+
+    scroll-behavior: smooth;
+
+    scroll-padding-top: 90px;
+
+}
+
+body {
+
+    font-family: var(--body);
+
+    background: var(--cream-light);
+
+    color: var(--dark);
+
+    overflow-x: hidden;
+
+}
+
+body.no-scroll {
+
+    overflow: hidden;
+
+}
+
+a {
+
+    text-decoration: none;
+
+    color: inherit;
+
+}
+
+button,
+
+input,
+
+textarea,
+
+select {
+
+    font-family: inherit;
+
+}
+
+button {
+
+    cursor: pointer;
+
+}
+
+img {
+
+    max-width: 100%;
+
+    display: block;
+
+}
+
+.container {
+
+    width: 90%;
+
+    max-width: 1250px;
+
+    margin: auto;
+
+}
+
+.section {
+
+    padding: 100px 0;
+
+}
+
+.section-heading {
+
+    text-align: center;
+
+    max-width: 700px;
+
+    margin: 0 auto 55px;
+
+}
+
+.section-heading .subtitle {
+
+    color: var(--coffee-light);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    display: block;
+
+    margin-bottom: 15px;
+
+}
+
+.section-heading h2 {
+
+    font-family: var(--heading);
+
+    font-size: clamp(32px, 4vw, 48px);
+
+    font-weight: 600;
+
+    line-height: 1.2;
+
+    margin-bottom: 18px;
+
+}
+
+.section-heading p {
+
+    color: #887b6d;
+
+    font-size: 14px;
+
+    line-height: 1.9;
+
+}
+
+.gold-text {
+
+    color: var(--gold);
+
+}
+
+.script-text {
+
+    font-family: var(--script);
+
+    font-size: 42px;
+
+    color: var(--gold);
+
+}
+
+.btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    background: var(--gold);
+
+    color: var(--dark);
+
+    border: 1px solid var(--gold);
+
+    padding: 15px 27px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    transition: .3s;
+
+}
+
+.btn:hover {
+
+    background: transparent;
+
+    color: var(--gold);
+
+    transform: translateY(-3px);
+
+}
+
+.btn-outline {
+
+    background: transparent;
+
+    color: var(--cream);
+
+    border-color: rgba(255,255,255,.5);
+
+}
+
+.btn-outline:hover {
+
+    background: var(--gold);
+
+    color: var(--dark);
+
+    border-color: var(--gold);
+
+}
+
+.small-label {
+
+    color: var(--gold);
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+
+    font-weight: 700;
+
+}
+
+/* =====================================================
+   02. ANNOUNCEMENT BAR
+===================================================== */
+
+.announcement {
+
+    background: var(--gold);
+
+    color: var(--dark);
+
+    text-align: center;
+
+    padding: 10px 15px;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+}
+
+.announcement i {
+
+    margin: 0 8px;
+
+}
+
+/* =====================================================
+   03. NAVIGATION
+===================================================== */
+
+.header {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    background: rgba(33,24,18,.97);
+
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.navbar {
+
+    width: 90%;
+
+    max-width: 1250px;
+
+    margin: auto;
+
+    min-height: 85px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 25px;
+
+}
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color: var(--cream);
+
+}
+
+.logo-icon {
+
+    width: 45px;
+
+    height: 45px;
+
+    border: 1px solid var(--gold);
+
+    border-radius: 50%;
+
+    display: grid;
+
+    place-items: center;
+
+    color: var(--gold);
+
+    font-size: 21px;
+
+}
+
+.logo-text {
+
+    font-family: var(--heading);
+
+    font-size: 25px;
+
+    font-weight: 700;
+
+    letter-spacing: -1px;
+
+}
+
+.logo-text span {
+
+    color: var(--gold);
+
+}
+
+.logo small {
+
+    display: block;
+
+    font-family: var(--body);
+
+    font-size: 8px;
+
+    letter-spacing: 3px;
+
+    color: var(--muted);
+
+    margin-top: 3px;
+
+    text-transform: uppercase;
+
+}
+
+.nav-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 29px;
+
+}
+
+.nav-links a {
+
+    font-size: 11px;
+
+    color: #d4c7b7;
+
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+    transition: .3s;
+
+}
+
+.nav-links a:hover,
+
+.nav-links a.active {
+
+    color: var(--gold);
+
+}
+
+.nav-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+.nav-icon {
+
+    width: 39px;
+
+    height: 39px;
+
+    background: transparent;
+
+    border: 1px solid var(--border);
+
+    color: var(--cream);
+
+    border-radius: 50%;
+
+    position: relative;
+
+    transition: .3s;
+
+}
+
+.nav-icon:hover {
+
+    background: var(--gold);
+
+    color: var(--dark);
+
+}
+
+.cart-count {
+
+    position: absolute;
+
+    top: -6px;
+
+    right: -5px;
+
+    width: 18px;
+
+    height: 18px;
+
+    border-radius: 50%;
+
+    background: var(--gold);
+
+    color: var(--dark);
+
+    font-size: 9px;
+
+    display: grid;
+
+    place-items: center;
+
+    font-weight: 700;
+
+}
+
+.menu-toggle {
+
+    display: none;
+
+}
+
+/* =====================================================
+   04. HERO SECTION
+===================================================== */
+
+.hero {
+
+    min-height: 700px;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            rgba(25,18,13,.94),
+
+            rgba(25,18,13,.75),
+
+            rgba(25,18,13,.25)
+
+        ),
+
+        url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=90');
+
+    background-size: cover;
+
+    background-position: center;
+
+    color: var(--cream);
+
+}
+
+.hero-content {
+
+    max-width: 720px;
+
+    padding: 100px 0;
+
+}
+
+.hero-tag {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color: var(--gold);
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 25px;
+
+}
+
+.hero-tag:before {
+
+    content: "";
+
+    width: 40px;
+
+    height: 1px;
+
+    background: var(--gold);
+
+}
+
+.hero h1 {
+
+    font-family: var(--heading);
+
+    font-size: clamp(48px, 7vw, 86px);
+
+    line-height: 1.08;
+
+    font-weight: 500;
+
+    margin-bottom: 25px;
+
+}
+
+.hero h1 em {
+
+    color: var(--gold);
+
+    font-style: italic;
+
+}
+
+.hero-description {
+
+    max-width: 540px;
+
+    color: #d1c7b9;
+
+    font-size: 14px;
+
+    line-height: 2;
+
+    margin-bottom: 35px;
+
+}
+
+.hero-buttons {
+
+    display: flex;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+
+}
+
+.hero-bottom {
+
+    position: absolute;
+
+    bottom: 30px;
+
+    left: 5%;
+
+    right: 5%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    color: #d5c7b7;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+}
+
+.hero-bottom i {
+
+    color: var(--gold);
+
+    margin-right: 7px;
+
+}
+
+/* =====================================================
+   05. FEATURES STRIP
+===================================================== */
+
+.features-strip {
+
+    background: var(--dark-light);
+
+    color: var(--cream);
+
+    border-top: 1px solid var(--border);
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.features-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4,1fr);
+
+}
+
+.feature-item {
+
+    padding: 30px 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    border-right: 1px solid var(--border);
+
+}
+
+.feature-item:last-child {
+
+    border-right: 0;
+
+}
+
+.feature-item i {
+
+    font-size: 25px;
+
+    color: var(--gold);
+
+}
+
+.feature-item h4 {
+
+    font-family: var(--heading);
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    margin-bottom: 4px;
+
+}
+
+.feature-item p {
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+}
+
+/* =====================================================
+   06. ABOUT SECTION
+===================================================== */
+
+.about-section {
+
+    background: var(--cream-light);
+
+}
+
+.about-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 80px;
+
+    align-items: center;
+
+}
+
+.about-images {
+
+    position: relative;
+
+    min-height: 510px;
+
+}
+
+.about-image-main {
+
+    width: 82%;
+
+    height: 470px;
+
+    object-fit: cover;
+
+}
+
+.about-image-small {
+
+    position: absolute;
+
+    width: 45%;
+
+    height: 230px;
+
+    object-fit: cover;
+
+    right: 0;
+
+    bottom: 0;
+
+    border: 10px solid var(--cream-light);
+
+}
+
+.about-stamp {
+
+    position: absolute;
+
+    top: 20px;
+
+    right: 0;
+
+    background: var(--gold);
+
+    color: var(--dark);
+
+    width: 110px;
+
+    height: 110px;
+
+    border-radius: 50%;
+
+    display: grid;
+
+    place-content: center;
+
+    text-align: center;
+
+    transform: rotate(10deg);
+
+}
+
+.about-stamp strong {
+
+    font-family: var(--heading);
+
+    font-size: 28px;
+
+}
+
+.about-stamp small {
+
+    font-size: 8px;
+
+    letter-spacing: 2px;
+
+}
+
+.about-content .subtitle {
+
+    color: var(--coffee-light);
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    font-weight: 700;
+
+}
+
+.about-content h2 {
+
+    font-family: var(--heading);
+
+    font-size: 45px;
+
+    line-height: 1.2;
+
+    margin: 18px 0;
+
+}
+
+.about-content h2 em {
+
+    color: var(--coffee-light);
+
+}
+
+.about-content p {
+
+    color: #857669;
+
+    font-size: 13px;
+
+    line-height: 2;
+
+    margin-bottom: 18px;
+
+}
+
+.about-signature {
+
+    font-family: var(--script);
+
+    color: var(--coffee-light);
+
+    font-size: 38px;
+
+    margin: 20px 0;
+
+}
+
+/* =====================================================
+   07. COFFEE MENU
+===================================================== */
+
+.menu-section {
+
+    background: var(--dark);
+
+    color: var(--cream);
+
+}
+
+.menu-section .section-heading p {
+
+    color: #a99b8b;
+
+}
+
+.menu-filters {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 40px;
+
+}
+
+.filter-btn {
+
+    background: transparent;
+
+    border: 1px solid var(--border);
+
+    color: #c5b5a4;
+
+    padding: 11px 20px;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+    transition: .3s;
+
+}
+
+.filter-btn.active,
+
+.filter-btn:hover {
+
+    background: var(--gold);
+
+    color: var(--dark);
+
+    border-color: var(--gold);
+
+}
+
+.menu-search {
+
+    max-width: 400px;
+
+    margin: 0 auto 35px;
+
+    display: flex;
+
+    align-items: center;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.menu-search i {
+
+    color: var(--gold);
+
+}
+
+.menu-search input {
+
+    width: 100%;
+
+    background: transparent;
+
+    border: 0;
+
+    outline: 0;
+
+    padding: 13px;
+
+    color: white;
+
+    font-size: 12px;
+
+}
+
+.menu-search input::placeholder {
+
+    color: #a99b8b;
+
+}
+
+.coffee-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3,1fr);
+
+    gap: 25px;
+
+}
+
+.coffee-card {
+
+    background: #2c211b;
+
+    border: 1px solid var(--border);
+
+    overflow: hidden;
+
+    transition: .3s;
+
+}
+
+.coffee-card:hover {
+
+    transform: translateY(-8px);
+
+    border-color: var(--gold);
+
+    box-shadow: var(--shadow);
+
+}
+
+.coffee-image {
+
+    height: 230px;
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+.coffee-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: .6s;
+
+}
+
+.coffee-card:hover .coffee-image img {
+
+    transform: scale(1.08);
+
+}
+
+.coffee-label {
+
+    position: absolute;
+
+    top: 15px;
+
+    left: 15px;
+
+    background: var(--gold);
+
+    color: var(--dark);
+
+    padding: 7px 11px;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+}
+
+.coffee-info {
+
+    padding: 22px;
+
+}
+
+.coffee-category {
+
+    color: var(--gold);
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 8px;
+
+}
+
+.coffee-info h3 {
+
+    font-family: var(--heading);
+
+    font-size: 23px;
+
+    font-weight: 500;
+
+    margin-bottom: 10px;
+
+}
+
+.coffee-info p {
+
+    color: #a99b8b;
+
+    font-size: 11px;
+
+    line-height: 1.8;
+
+    min-height: 40px;
+
+}
+
+.coffee-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-top: 18px;
+
+    padding-top: 15px;
+
+    border-top: 1px solid var(--border);
+
+}
+
+.coffee-price {
+
+    color: var(--gold);
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+}
+
+.add-cart {
+
+    width: 38px;
+
+    height: 38px;
+
+    border: 1px solid var(--gold);
+
+    color: var(--gold);
+
+    background: transparent;
+
+    transition: .3s;
+
+}
+
+.add-cart:hover {
+
+    background: var(--gold);
+
+    color: var(--dark);
+
+}
+
+/* =====================================================
+   08. HIMALAYAN ORIGIN
+===================================================== */
+
+.origin-section {
+
+    position: relative;
+
+    background:
+
+        linear-gradient(
+
+            rgba(24,18,14,.78),
+
+            rgba(24,18,14,.84)
+
+        ),
+
+        url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1800&q=85');
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-attachment: fixed;
+
+    color: var(--cream);
+
+    text-align: center;
+
+}
+
+.origin-content {
+
+    max-width: 850px;
+
+    margin: auto;
+
+}
+
+.origin-content h2 {
+
+    font-family: var(--heading);
+
+    font-size: clamp(35px,5vw,60px);
+
+    line-height: 1.2;
+
+    margin: 20px 0;
+
+}
+
+.origin-content p {
+
+    color: #d5c9bb;
+
+    font-size: 14px;
+
+    line-height: 2;
+
+    margin-bottom: 30px;
+
+}
+
+.origin-stats {
+
+    display: grid;
+
+    grid-template-columns: repeat(3,1fr);
+
+    gap: 30px;
+
+    margin-top: 60px;
+
+}
+
+.stat h3 {
+
+    font-family: var(--heading);
+
+    font-size: 40px;
+
+    color: var(--gold);
+
+}
+
+.stat p {
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+}
+
+/* =====================================================
+   09. COFFEE EXPERIENCE
+===================================================== */
+
+.experience-section {
+
+    background: var(--cream);
+
+}
+
+.experience-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3,1fr);
+
+    gap: 25px;
+
+}
+
+.experience-card {
+
+    background: var(--cream-light);
+
+    padding: 40px 30px;
+
+    text-align: center;
+
+    border: 1px solid #e8ddd0;
+
+    transition: .3s;
+
+}
+
+.experience-card:hover {
+
+    background: var(--dark);
+
+    color: var(--cream);
+
+    transform: translateY(-7px);
+
+}
+
+.experience-icon {
+
+    width: 75px;
+
+    height: 75px;
+
+    margin: 0 auto 20px;
+
+    border: 1px solid var(--gold);
+
+    color: var(--coffee);
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+    font-size: 25px;
+
+}
+
+.experience-card:hover .experience-icon {
+
+    color: var(--gold);
+
+}
+
+.experience-card h3 {
+
+    font-family: var(--heading);
+
+    font-size: 22px;
+
+    margin-bottom: 13px;
+
+}
+
+.experience-card p {
+
+    font-size: 12px;
+
+    line-height: 1.9;
+
+    color: #8c7b6b;
+
+}
+
+.experience-card:hover p {
+
+    color: #c5b5a4;
+
+}
+
+/* =====================================================
+   10. SIGNATURE DRINK
+===================================================== */
+
+.signature-section {
+
+    background: var(--dark-light);
+
+    color: var(--cream);
+
+}
+
+.signature-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 70px;
+
+    align-items: center;
+
+}
+
+.signature-image {
+
+    height: 480px;
+
+    overflow: hidden;
+
+}
+
+.signature-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+}
+
+.signature-content h2 {
+
+    font-family: var(--heading);
+
+    font-size: 47px;
+
+    line-height: 1.2;
+
+    margin: 18px 0;
+
+}
+
+.signature-content p {
+
+    color: #b7a99a;
+
+    font-size: 13px;
+
+    line-height: 2;
+
+    margin-bottom: 25px;
+
+}
+
+.signature-price {
+
+    color: var(--gold);
+
+    font-size: 25px;
+
+    font-weight: 700;
+
+    margin-bottom: 25px;
+
+}
+
+/* =====================================================
+   11. GALLERY
+===================================================== */
+
+.gallery-section {
+
+    background: var(--cream-light);
+
+}
+
+.gallery-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4,1fr);
+
+    grid-auto-rows: 210px;
+
+    gap: 12px;
+
+}
+
+.gallery-item {
+
+    overflow: hidden;
+
+    position: relative;
+
+}
+
+.gallery-item:first-child {
+
+    grid-column: span 2;
+
+    grid-row: span 2;
+
+}
+
+.gallery-item:nth-child(4) {
+
+    grid-row: span 2;
+
+}
+
+.gallery-item img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: .6s;
+
+}
+
+.gallery-item:hover img {
+
+    transform: scale(1.1);
+
+}
+
+/* =====================================================
+   12. TESTIMONIALS
+===================================================== */
+
+.testimonials {
+
+    background: #eee3d4;
+
+}
+
+.testimonial-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3,1fr);
+
+    gap: 22px;
+
+}
+
+.testimonial-card {
+
+    background: var(--cream-light);
+
+    padding: 35px;
+
+    border: 1px solid #e4d8c9;
+
+}
+
+.testimonial-stars {
+
+    color: #b78a4d;
+
+    margin-bottom: 20px;
+
+    letter-spacing: 3px;
+
+}
+
+.testimonial-card blockquote {
+
+    font-family: var(--heading);
+
+    font-size: 17px;
+
+    font-style: italic;
+
+    line-height: 1.8;
+
+    color: #635346;
+
+    margin-bottom: 25px;
+
+}
+
+.customer {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+.customer-avatar {
+
+    width: 42px;
+
+    height: 42px;
+
+    background: var(--brown);
+
+    color: var(--gold);
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+}
+
+.customer strong {
+
+    display: block;
+
+    font-size: 11px;
+
+}
+
+.customer small {
+
+    color: #948474;
+
+    font-size: 10px;
+
+}
+
+/* =====================================================
+   13. NEWSLETTER
+===================================================== */
+
+.newsletter {
+
+    background: var(--dark);
+
+    color: var(--cream);
+
+    padding: 80px 0;
+
+}
+
+.newsletter-inner {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 40px;
+
+}
+
+.newsletter-content h2 {
+
+    font-family: var(--heading);
+
+    font-size: 35px;
+
+    margin: 12px 0;
+
+}
+
+.newsletter-content p {
+
+    color: #a99b8b;
+
+    font-size: 12px;
+
+}
+
+.newsletter-form {
+
+    display: flex;
+
+    width: 450px;
+
+    max-width: 100%;
+
+    border-bottom: 1px solid var(--gold);
+
+}
+
+.newsletter-form input {
+
+    flex: 1;
+
+    min-width: 0;
+
+    background: transparent;
+
+    border: 0;
+
+    outline: 0;
+
+    color: white;
+
+    padding: 15px 5px;
+
+    font-size: 12px;
+
+}
+
+.newsletter-form button {
+
+    background: transparent;
+
+    border: 0;
+
+    color: var(--gold);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+/* =====================================================
+   14. CONTACT SECTION
+===================================================== */
+
+.contact-section {
+
+    background: var(--cream);
+
+}
+
+.contact-grid {
+
+    display: grid;
+
+    grid-template-columns: .8fr 1.2fr;
+
+    gap: 70px;
+
+}
+
+.contact-info h3 {
+
+    font-family: var(--heading);
+
+    font-size: 32px;
+
+    margin-bottom: 20px;
+
+}
+
+.contact-info > p {
+
+    color: #887969;
+
+    font-size: 13px;
+
+    line-height: 2;
+
+    margin-bottom: 30px;
+
+}
+
+.contact-detail {
+
+    display: flex;
+
+    gap: 15px;
+
+    margin-bottom: 22px;
+
+}
+
+.contact-detail i {
+
+    width: 42px;
+
+    height: 42px;
+
+    background: var(--dark);
+
+    color: var(--gold);
+
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+}
+
+.contact-detail strong {
+
+    display: block;
+
+    font-size: 12px;
+
+    margin-bottom: 5px;
+
+}
+
+.contact-detail span {
+
+    color: #8c7c6c;
+
+    font-size: 11px;
+
+}
+
+.contact-form {
+
+    background: white;
+
+    padding: 40px;
+
+    box-shadow: var(--shadow);
+
+}
+
+.contact-form h3 {
+
+    font-family: var(--heading);
+
+    font-size: 27px;
+
+    margin-bottom: 25px;
+
+}
+
+.form-row {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+
+}
+
+.form-group {
+
+    margin-bottom: 18px;
+
+}
+
+.form-group label {
+
+    display: block;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 8px;
+
+}
+
+.form-group input,
+
+.form-group textarea,
+
+.form-group select {
+
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid #e8ddd0;
+
+    background: #fffdf9;
+
+    outline: none;
+
+    font-size: 12px;
+
+}
+
+.form-group input:focus,
+
+.form-group textarea:focus {
+
+    border-color: var(--gold);
+
+}
+
+.form-group textarea {
+
+    min-height: 120px;
+
+    resize: vertical;
+
+}
+
+/* =====================================================
+   15. FOOTER
+===================================================== */
+
+.footer {
+
+    background: #18110d;
+
+    color: var(--cream);
+
+}
+
+.footer-main {
+
+    padding: 75px 0 50px;
+
+    display: grid;
+
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+
+    gap: 45px;
+
+}
+
+.footer-about p {
+
+    color: #a99b8b;
+
+    font-size: 12px;
+
+    line-height: 2;
+
+    margin: 20px 0;
+
+}
+
+.footer-column h4 {
+
+    font-family: var(--heading);
+
+    font-size: 18px;
+
+    margin-bottom: 23px;
+
+}
+
+.footer-column a,
+
+.footer-column p {
+
+    display: block;
+
+    color: #a99b8b;
+
+    font-size: 11px;
+
+    margin-bottom: 14px;
+
+    transition: .3s;
+
+}
+
+.footer-column a:hover {
+
+    color: var(--gold);
+
+    padding-left: 5px;
+
+}
+
+.social-links {
+
+    display: flex;
+
+    gap: 10px;
+
+}
+
+.social-links a {
+
+    width: 35px;
+
+    height: 35px;
+
+    border: 1px solid var(--border);
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+    color: var(--gold);
+
+    transition: .3s;
+
+}
+
+.social-links a:hover {
+
+    background: var(--gold);
+
+    color: var(--dark);
+
+}
+
+.footer-bottom {
+
+    border-top: 1px solid var(--border);
+
+    padding: 22px 0;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    color: #8b7b6c;
+
+    font-size: 10px;
+
+}
+
+/* =====================================================
+   16. SHOPPING CART
+===================================================== */
+
+.cart-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0,0,0,.65);
+
+    z-index: 1500;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition: .3s;
+
+}
+
+.cart-overlay.show {
+
+    opacity: 1;
+
+    visibility: visible;
+
+}
+
+.cart-panel {
+
+    position: fixed;
+
+    z-index: 1501;
+
+    right: -450px;
+
+    top: 0;
+
+    width: 420px;
+
+    max-width: 100%;
+
+    height: 100vh;
+
+    background: var(--cream-light);
+
+    transition: .4s;
+
+    display: flex;
+
+    flex-direction: column;
+
+    padding: 25px;
+
+}
+
+.cart-panel.open {
+
+    right: 0;
+
+}
+
+.cart-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    border-bottom: 1px solid var(--border);
+
+    padding-bottom: 20px;
+
+}
+
+.cart-header h3 {
+
+    font-family: var(--heading);
+
+    font-size: 24px;
+
+}
+
+.close-cart {
+
+    background: transparent;
+
+    border: 0;
+
+    font-size: 25px;
+
+    color: var(--dark);
+
+}
+
+.cart-items {
+
+    flex: 1;
+
+    overflow-y: auto;
+
+    padding: 20px 0;
+
+}
+
+.cart-empty {
+
+    text-align: center;
+
+    padding: 70px 10px;
+
+    color: #8b7b6c;
+
+    font-size: 13px;
+
+}
+
+.cart-item {
+
+    display: grid;
+
+    grid-template-columns: 65px 1fr auto;
+
+    gap: 12px;
+
+    align-items: center;
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid #e9ddd0;
+
+}
+
+.cart-item img {
+
+    width: 65px;
+
+    height: 65px;
+
+    object-fit: cover;
+
+}
+
+.cart-item h4 {
+
+    font-family: var(--heading);
+
+    font-size: 14px;
+
+}
+
+.cart-item small {
+
+    color: #8b7b6c;
+
+    font-size: 10px;
+
+}
+
+.quantity-control {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    margin-top: 7px;
+
+}
+
+.quantity-control button {
+
+    width: 23px;
+
+    height: 23px;
+
+    background: var(--dark);
+
+    border: 0;
+
+    color: white;
+
+}
+
+.remove-item {
+
+    background: transparent;
+
+    border: 0;
+
+    color: #b85b4e;
+
+    font-size: 11px;
+
+}
+
+.cart-bottom {
+
+    border-top: 1px solid var(--border);
+
+    padding-top: 20px;
+
+}
+
+.cart-total {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    margin-bottom: 18px;
+
+}
+
+.cart-bottom .btn {
+
+    width: 100%;
+
+}
+
+/* =====================================================
+   17. SEARCH MODAL
+===================================================== */
+
+.search-modal {
+
+    position: fixed;
+
+    z-index: 1600;
+
+    top: -100%;
+
+    left: 0;
+
+    width: 100%;
+
+    background: var(--dark);
+
+    padding: 35px 5%;
+
+    transition: .4s;
+
+}
+
+.search-modal.open {
+
+    top: 0;
+
+}
+
+.search-inner {
+
+    max-width: 800px;
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    border-bottom: 1px solid var(--gold);
+
+}
+
+.search-inner i {
+
+    color: var(--gold);
+
+}
+
+.search-inner input {
+
+    flex: 1;
+
+    min-width: 0;
+
+    background: transparent;
+
+    border: 0;
+
+    outline: 0;
+
+    color: white;
+
+    padding: 15px 0;
+
+    font-family: var(--heading);
+
+    font-size: 24px;
+
+}
+
+.search-close {
+
+    border: 0;
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 25px;
+
+}
+
+/* =====================================================
+   18. TOAST NOTIFICATION
+===================================================== */
+
+.toast {
+
+    position: fixed;
+
+    z-index: 2000;
+
+    right: 25px;
+
+    bottom: 25px;
+
+    background: var(--gold);
+
+    color: var(--dark);
+
+    padding: 15px 23px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    box-shadow: var(--shadow);
+
+    opacity: 0;
+
+    transform: translateY(20px);
+
+    transition: .3s;
+
+    pointer-events: none;
+
+}
+
+.toast.show {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+/* =====================================================
+   19. BACK TO TOP
+===================================================== */
+
+.back-to-top {
+
+    position: fixed;
+
+    right: 22px;
+
+    bottom: 90px;
+
+    width: 42px;
+
+    height: 42px;
+
+    background: var(--dark);
+
+    color: var(--gold);
+
+    border: 1px solid var(--gold);
+
+    display: grid;
+
+    place-items: center;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition: .3s;
+
+    z-index: 900;
+
+}
+
+.back-to-top.show {
+
+    opacity: 1;
+
+    visibility: visible;
+
+}
+
+/* =====================================================
+   20. RESPONSIVE DESIGN
+===================================================== */
+
+@media(max-width:1100px) {
+
+    .nav-links {
+
+        gap: 17px;
+
+    }
+
+    .nav-links a {
+
+        font-size: 9px;
+
+    }
+
+    .about-grid,
+
+    .signature-grid {
+
+        gap: 40px;
+
+    }
+
+    .footer-main {
+
+        grid-template-columns: 1fr 1fr;
+
+    }
+
+}
+
+@media(max-width:850px) {
+
+    .menu-toggle {
+
+        display: block;
+
+    }
+
+    .nav-links {
+
+        position: absolute;
+
+        top: 85px;
+
+        left: 0;
+
+        width: 100%;
+
+        padding: 25px 5%;
+
+        background: var(--dark);
+
+        display: none;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 22px;
+
+        border-top: 1px solid var(--border);
+
+    }
+
+    .nav-links.open {
+
+        display: flex;
+
+    }
+
+    .nav-links a {
+
+        font-size: 12px;
+
+    }
+
+    .hero {
+
+        min-height: 620px;
+
+    }
+
+    .features-grid {
+
+        grid-template-columns: repeat(2,1fr);
+
+    }
+
+    .feature-item:nth-child(2) {
+
+        border-right: 0;
+
+    }
+
+    .about-grid,
+
+    .signature-grid,
+
+    .contact-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .about-images {
+
+        max-width: 600px;
+
+    }
+
+    .coffee-grid {
+
+        grid-template-columns: repeat(2,1fr);
+
+    }
+
+    .gallery-grid {
+
+        grid-template-columns: repeat(2,1fr);
+
+    }
+
+    .testimonial-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .newsletter-inner {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+    .newsletter-form {
+
+        width: 100%;
+
+    }
+
+}
+
+@media(max-width:600px) {
+
+    .section {
+
+        padding: 70px 0;
+
+    }
+
+    .container {
+
+        width: 91%;
+
+    }
+
+    .navbar {
+
+        min-height: 75px;
+
+    }
+
+    .nav-links {
+
+        top: 75px;
+
+    }
+
+    .logo-text {
+
+        font-size: 20px;
+
+    }
+
+    .logo-icon {
+
+        width: 38px;
+
+        height: 38px;
+
+    }
+
+    .hero {
+
+        min-height: 650px;
+
+        background-position: 60% center;
+
+    }
+
+    .hero-content {
+
+        padding: 80px 0;
+
+    }
+
+    .hero h1 {
+
+        font-size: 50px;
+
+    }
+
+    .hero-description {
+
+        font-size: 12px;
+
+    }
+
+    .hero-bottom {
+
+        font-size: 8px;
+
+        letter-spacing: 1px;
+
+        flex-direction: column;
+
+        gap: 10px;
+
+    }
+
+    .features-grid {
+
+        grid-template-columns: 1fr 1fr;
+
+    }
+
+    .feature-item {
+
+        padding: 20px 8px;
+
+        justify-content: flex-start;
+
+    }
+
+    .feature-item i {
+
+        font-size: 19px;
+
+    }
+
+    .feature-item h4 {
+
+        font-size: 12px;
+
+    }
+
+    .feature-item p {
+
+        font-size: 9px;
+
+    }
+
+    .about-images {
+
+        min-height: 350px;
+
+    }
+
+    .about-image-main {
+
+        height: 330px;
+
+    }
+
+    .about-image-small {
+
+        height: 160px;
+
+    }
+
+    .about-content h2 {
+
+        font-size: 36px;
+
+    }
+
+    .coffee-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .coffee-image {
+
+        height: 240px;
+
+    }
+
+    .menu-filters {
+
+        gap: 7px;
+
+    }
+
+    .filter-btn {
+
+        padding: 9px 12px;
+
+        font-size: 9px;
+
+    }
+
+    .origin-stats {
+
+        gap: 12px;
+
+    }
+
+    .stat h3 {
+
+        font-size: 29px;
+
+    }
+
+    .stat p {
+
+        font-size: 8px;
+
+        letter-spacing: 1px;
+
+    }
+
+    .experience-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .signature-image {
+
+        height: 330px;
+
+    }
+
+    .signature-content h2 {
+
+        font-size: 37px;
+
+    }
+
+    .gallery-grid {
+
+        grid-auto-rows: 150px;
+
+        gap: 7px;
+
+    }
+
+    .testimonial-card {
+
+        padding: 25px;
+
+    }
+
+    .contact-form {
+
+        padding: 25px 18px;
+
+    }
+
+    .form-row {
+
+        grid-template-columns: 1fr;
+
+        gap: 0;
+
+    }
+
+    .footer-main {
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 30px 18px;
+
+    }
+
+    .footer-about {
+
+        grid-column: 1 / -1;
+
+    }
+
+    .footer-bottom {
+
+        flex-direction: column;
+
+        gap: 10px;
+
+    }
+
+}
+
+@media(max-width:380px) {
+
+    .hero h1 {
+
+        font-size: 43px;
+
+    }
+
+    .hero-buttons {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+    .features-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .feature-item {
+
+        border-right: 0;
+
+        border-bottom: 1px solid var(--border);
+
+    }
+
+    .footer-main {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+/* =====================================================
+   END OF CSS
+===================================================== */
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     ANNOUNCEMENT
+===================================================== -->
+
+<div class="announcement">
+
+    <i class="fa-solid fa-mountain-sun"></i>
+
+    FROM THE HIMALAYAS OF NEPAL TO YOUR COFFEE CUP
+
+    <i class="fa-solid fa-mug-hot"></i>
+
+</div>
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<header class="header">
+
+    <div class="navbar">
+
+        <a href="#home" class="logo">
+
+            <div class="logo-icon">
+
+                <i class="fa-solid fa-mug-hot"></i>
+
+            </div>
+
+            <div>
+
+                <div class="logo-text">
+
+                    blooms<span>_coffee</span>
+
+                </div>
+
+                <small>Himalayan Coffee Culture</small>
+
+            </div>
+
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="#home" class="active">Home</a>
+
+            <a href="#about">About</a>
+
+            <a href="#menu">Coffee Menu</a>
+
+            <a href="#origin">Our Origin</a>
+
+            <a href="#experience">Experience</a>
+
+            <a href="#gallery">Gallery</a>
+
+            <a href="#contact">Contact</a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <button class="nav-icon" id="searchBtn"
+                    aria-label="Search coffee">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+            </button>
+
+            <button class="nav-icon" id="cartBtn"
+                    aria-label="Shopping cart">
+
+                <i class="fa-solid fa-bag-shopping"></i>
+
+                <span class="cart-count" id="cartCount">0</span>
+
+            </button>
+
+            <button class="nav-icon menu-toggle" id="menuBtn"
+                    aria-label="Toggle navigation">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero" id="home">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <div class="hero-tag">
+
+                A DIFFERENT KIND OF COFFEE JOURNEY
+
+            </div>
+
+            <h1>
+
+                Taste the
+
+                <em>Himalayas.</em>
+
+                Feel the
+
+                mountains.
+
+            </h1>
+
+            <p class="hero-description">
+
+                Welcome to blooms_coffee, where the beautiful
+
+                mountains of Nepal meet the art of exceptional
+
+                coffee. Discover rich aromas, carefully selected
+
+                beans, and unforgettable Himalayan hospitality.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#menu" class="btn">
+
+                    Explore Coffee Menu
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+                <a href="#about" class="btn btn-outline">
+
+                    Discover Our Story
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="hero-bottom">
+
+        <span>
+
+            <i class="fa-solid fa-location-dot"></i>
+
+            Himalayan Nepal
+
+        </span>
+
+        <span>
+
+            <i class="fa-solid fa-mountain-sun"></i>
+
+            Inspired by the mountains
+
+        </span>
+
+        <span>
+
+            <i class="fa-solid fa-seedling"></i>
+
+            Crafted with passion
+
+        </span>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     FEATURES
+===================================================== -->
+
+<section class="features-strip">
+
+    <div class="container">
+
+        <div class="features-grid">
+
+            <div class="feature-item">
+
+                <i class="fa-solid fa-mountain"></i>
+
+                <div>
+
+                    <h4>Himalayan Inspiration</h4>
+
+                    <p>Inspired by Nepal's mountains</p>
+
+                </div>
+
+            </div>
+
+            <div class="feature-item">
+
+                <i class="fa-solid fa-seedling"></i>
+
+                <div>
+
+                    <h4>Selected Coffee Beans</h4>
+
+                    <p>Thoughtfully sourced coffee</p>
+
+                </div>
+
+            </div>
+
+            <div class="feature-item">
+
+                <i class="fa-solid fa-mug-hot"></i>
+
+                <div>
+
+                    <h4>Freshly Brewed</h4>
+
+                    <p>Prepared for every cup</p>
+
+                </div>
+
+            </div>
+
+            <div class="feature-item">
+
+                <i class="fa-solid fa-heart"></i>
+
+                <div>
+
+                    <h4>Made With Love</h4>
+
+                    <p>Every sip tells a story</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     ABOUT
+===================================================== -->
+
+<section class="section about-section" id="about">
+
+    <div class="container">
+
+        <div class="about-grid">
+
+            <div class="about-images">
+
+                <img
+
+                    class="about-image-main"
+
+                    src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=85"
+
+                    alt="Barista making fresh coffee"
+
+                >
+
+                <img
+
+                    class="about-image-small"
+
+                    src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=85"
+
+                    alt="Coffee cup"
+
+                >
+
+                <div class="about-stamp">
+
+                    <strong>100%</strong>
+
+                    <small>COFFEE LOVE</small>
+
+                </div>
+
+            </div>
+
+            <div class="about-content">
+
+                <span class="subtitle">
+
+                    Welcome to blooms_coffee
+
+                </span>
+
+                <h2>
+
+                    A little warmth from the
+
+                    <em>roof of the world.</em>
+
+                </h2>
+
+                <p>
+
+                    Nepal is a land of breathtaking mountains,
+
+                    peaceful valleys, ancient traditions, and
+
+                    beautiful hospitality.
+
+                </p>
+
+                <p>
+
+                    At blooms_coffee, we bring that same spirit
+
+                    into every cup. Our café celebrates the
+
+                    culture of Himalayan coffee, combining
+
+                    traditional warmth with modern brewing
+
+                    techniques.
+
+                </p>
+
+                <p>
+
+                    Whether you love a strong espresso, a smooth
+
+                    cappuccino, or a relaxing cup of lungo,
+
+                    there is always something special waiting
+
+                    for you.
+
+                </p>
+
+                <div class="about-signature">
+
+                    Brewed with love.
+
+                </div>
+
+                <a href="#menu" class="btn">
+
+                    Discover Our Menu
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     COFFEE MENU
+===================================================== -->
+
+<section class="section menu-section" id="menu">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="subtitle">
+
+                Our Coffee Collection
+
+            </span>
+
+            <h2>
+
+                Find Your Perfect
+
+                <span class="gold-text">Cup.</span>
+
+            </h2>
+
+            <p>
+
+                From bold espresso shots to creamy milk-based
+
+                favourites, discover the coffee that matches
+
+                your mood.
+
+            </p>
+
+        </div>
+
+        <!-- SEARCH -->
+
+        <div class="menu-search">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+
+                type="search"
+
+                id="coffeeSearch"
+
+                placeholder="Search your favourite coffee..."
+
+            >
+
+        </div>
+
+        <!-- FILTERS -->
+
+        <div class="menu-filters">
+
+            <button class="filter-btn active" data-filter="all">
+
+                All Coffee
+
+            </button>
+
+            <button class="filter-btn" data-filter="espresso">
+
+                Espresso
+
+            </button>
+
+            <button class="filter-btn" data-filter="milk">
+
+                Milk Coffee
+
+            </button>
+
+            <button class="filter-btn" data-filter="black">
+
+                Black Coffee
+
+            </button>
+
+            <button class="filter-btn" data-filter="special">
+
+                Special Drinks
+
+            </button>
+
+        </div>
+
+        <!-- PRODUCTS -->
+
+        <div class="coffee-grid" id="coffeeGrid">
+
+            <!-- AMERICANO -->
+
+            <article class="coffee-card"
+
+                data-category="black"
+
+                data-name="americano">
+
+                <div class="coffee-image">
+
+                    <img
+
+                        src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=85"
+
+                        alt="Americano coffee"
+
+                    >
+
+                    <span class="coffee-label">Classic</span>
+
+                </div>
+
+                <div class="coffee-info">
+
+                    <div class="coffee-category">
+
+                        BLACK COFFEE
+
+                    </div>
+
+                    <h3>Americano</h3>
+
+                    <p>
+
+                        A beautiful combination of espresso
+
+                        and hot water. Smooth, rich, and simple.
+
+                    </p>
+
+                    <div class="coffee-footer">
+
+                        <span class="coffee-price">Rs. 180</span>
+
+                        <button class="add-cart"
+
+                            data-name="Americano"
+
+                            data-price="180"
+
+                            data-image="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=300&q=80">
+
+                            <i class="fa-solid fa-plus"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- CAPPUCCINO -->
+
+            <article class="coffee-card"
+
+                data-category="milk"
+
+                data-name="cappuccino">
+
+                <div class="coffee-image">
+
+                    <img
+
+                        src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=800&q=85"
+
+                        alt="Cappuccino"
+
+                    >
+
+                    <span class="coffee-label">Popular</span>
+
+                </div>
+
+                <div class="coffee-info">
+
+                    <div class="coffee-category">
+
+                        MILK COFFEE
+
+                    </div>
+
+                    <h3>Cappuccino</h3>
+
+                    <p>
+
+                        Espresso, steamed milk, and a generous
+
+                        layer of soft milk foam.
+
+                    </p>
+
+                    <div class="coffee-footer">
+
+                        <span class="coffee-price">Rs. 220</span>
+
+                        <button class="add-cart"
+
+                            data-name="Cappuccino"
+
+                            data-price="220"
+
+                            data-image="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=300&q=80">
+
+                            <i class="fa-solid fa-plus"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- DOPPIO -->
+
+            <article class="coffee-card"
+
+                data-category="espresso"
+
+                data-name="doppio">
+
+                <div class="coffee-image">
+
+                    <img
+
+                        src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=800&q=85"
+
+                        alt="Doppio espresso"
+
+                    >
+
+                </div>
+
+                <div class="coffee-info">
+
+                    <div class="coffee-category">
+
+                        ESPRESSO
+
+                    </div>
+
+                    <h3>Doppio</h3>
+
+                    <p>
+
+                        Double espresso for those who enjoy
+
+                        an intense and powerful coffee flavour.
+
+                    </p>
+
+                    <div class="coffee-footer">
+
+                        <span class="coffee-price">Rs. 200</span>
+
+                        <button class="add-cart"
+
+                            data-name="Doppio"
+
+                            data-price="200"
+
+                            data-image="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=300&q=80">
+
+                            <i class="fa-solid fa-plus"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- LUNGO -->
+
+            <article class="coffee-card"
+
+                data-category="black"
+
+                data-name="lungo">
+
+                <div class="coffee-image">
+
+                    <img
+
+                        src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=800&q=85"
+
+                        alt="Lungo coffee"
+
+                    >
+
+                </div>
+
+                <div class="coffee-info">
+
+                    <div class="coffee-category">
+
+                        BLACK COFFEE
+
+                    </div>
+
+                    <h3>Lungo</h3>
+
+                    <p>
+
+                        A longer espresso extraction with a
+
+                        smooth body and distinctive character.
+
+                    </p>
+
+                    <div class="coffee-footer">
+
+                        <span class="coffee-price">Rs. 190</span>
+
+                        <button class="add-cart"
+
+                            data-name="Lungo"
+
+                            data-price="190"
+
+                            data-image="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=300&q=80">
+
+                            <i class="fa-solid fa-plus"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- ESPRESSO -->
+
+            <article class="coffee-card"
+
+                data-category="espresso"
+
+                data-name="espresso">
+
+                <div class="coffee-image">
+
+                    <img
+
+                        src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=800&q=85"
+
+                        alt="Espresso"
+
+                    >
+
+                    <span class="coffee-label">Strong</span>
+
+                </div>
+
+                <div class="coffee-info">
+
+                    <div class="coffee-category">
+
+                        ESPRESSO
+
+                    </div>
+
+                    <h3>Espresso</h3>
+
+                    <p>
+
+                        A concentrated shot of coffee with
+
+                        a rich aroma and golden crema.
+
+                    </p>
+
+                    <div class="coffee-footer">
+
+                        <span class="coffee-price">Rs. 150</span>
+
+                        <button class="add-cart"
+
+                            data-name="Espresso"
+
+                            data-price="150"
+
+                            data-image="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=300&q=80">
+
+                            <i class="fa-solid fa-plus"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- LATTE -->
+
+            <article class="coffee-card"
+
+                data-category="milk"
+
+                data-name="caffe latte">
+
+                <div class="coffee-image">
+
+                    <img
+
+                        src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=85"
+
+                        alt="Cafe latte"
+
+                    >
+
+                </div>
+
+                <div class="coffee-info">
+
+                    <div class="coffee-category">
+
+                        MILK COFFEE
+
+                    </div>
+
+                    <h3>Caffè Latte</h3>
+
+                    <p>
+
+                        Silky steamed milk blended with espresso
+
+                        and topped with delicate latte art.
+
+                    </p>
+
+                    <div class="coffee-footer">
+
+                        <span class="coffee-price">Rs. 240</span>
+
+                        <button class="add-cart"
+
+                            data-name="Caffe Latte"
+
+                            data-price="240"
+
+                            data-image="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=300&q=80">
+
+                            <i class="fa-solid fa-plus"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- MOCHA -->
+
+            <article class="coffee-card"
+
+                data-category="special"
+
+                data-name="mocha">
+
+                <div class="coffee-image">
+
+                    <img
+
+                        src="https://images.unsplash.com/photo-1578374173705-969cbe6f2d6b?auto=format&fit=crop&w=800&q=85"
+
+                        alt="Mocha coffee"
+
+                    >
+
+                    <span class="coffee-label">Sweet Favourite</span>
+
+                </div>
+
+                <div class="coffee-info">
+
+                    <div class="coffee-category">
+
+                        SPECIAL COFFEE
+
+                    </div>
+
+                    <h3>Mocha</h3>
+
+                    <p>
+
+                        A delicious mix of espresso, chocolate,
+
+                        and steamed milk.
+
+                    </p>
+
+                    <div class="coffee-footer">
+
+                        <span class="coffee-price">Rs. 280</span>
+
+                        <button class="add-cart"
+
+                            data-name="Mocha"
+
+                            data-price="280"
+
+                            data-image="https://images.unsplash.com/photo-1578374173705-969cbe6f2d6b?auto=format&fit=crop&w=300&q=80">
+
+                            <i class="fa-solid fa-plus"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- FLAT WHITE -->
+
+            <article class="coffee-card"
+
+                data-category="milk"
+
+                data-name="flat white">
+
+                <div class="coffee-image">
+
+                    <img
+
+                        src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=800&q=85"
+
+                        alt="Flat white coffee"
+
+                    >
+
+                </div>
+
+                <div class="coffee-info">
+
+                    <div class="coffee-category">
+
+                        MILK COFFEE
+
+                    </div>
+
+                    <h3>Flat White</h3>
+
+                    <p>
+
+                        Rich espresso balanced with velvety
+
+                        microfoam for a smooth finish.
+
+                    </p>
+
+                    <div class="coffee-footer">
+
+                        <span class="coffee-price">Rs. 250</span>
+
+                        <button class="add-cart"
+
+                            data-name="Flat White"
+
+                            data-price="250"
+
+                            data-image="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=300&q=80">
+
+                            <i class="fa-solid fa-plus"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- CARAMEL MACCHIATO -->
+
+            <article class="coffee-card"
+
+                data-category="special"
+
+                data-name="caramel macchiato">
+
+                <div class="coffee-image">
+
+                    <img
+
+                        src="https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=800&q=85"
+
+                        alt="Caramel coffee"
+
+                    >
+
+                </div>
+
+                <div class="coffee-info">
+
+                    <div class="coffee-category">
+
+                        SPECIAL COFFEE
+
+                    </div>
+
+                    <h3>Caramel Macchiato</h3>
+
+                    <p>
+
+                        Espresso, creamy milk, and sweet
+
+                        caramel for a delicious treat.
+
+                    </p>
+
+                    <div class="coffee-footer">
+
+                        <span class="coffee-price">Rs. 300</span>
+
+                        <button class="add-cart"
+
+                            data-name="Caramel Macchiato"
+
+                            data-price="300"
+
+                            data-image="https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=300&q=80">
+
+                            <i class="fa-solid fa-plus"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     HIMALAYAN ORIGIN
+===================================================== -->
+
+<section class="section origin-section" id="origin">
+
+    <div class="container">
+
+        <div class="origin-content">
+
+            <span class="small-label">
+
+                THE BEAUTY OF NEPAL
+
+            </span>
+
+            <h2>
+
+                Born in the spirit of the
+
+                <span class="gold-text">Himalayas.</span>
+
+            </h2>
+
+            <p>
+
+                The Himalayas are more than mountains.
+
+                They represent strength, peace, adventure,
+
+                and the beauty of nature.
+
+                Our coffee experience takes inspiration
+
+                from Nepal's unique landscape and rich culture.
+
+                Every cup is an invitation to slow down,
+
+                breathe deeply, and enjoy the moment.
+
+            </p>
+
+            <a href="#contact" class="btn">
+
+                Visit Our Café
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+        <div class="origin-stats">
+
+            <div class="stat">
+
+                <h3>8848m</h3>
+
+                <p>Everest Inspiration</p>
+
+            </div>
+
+            <div class="stat">
+
+                <h3>100%</h3>
+
+                <p>Passion for Coffee</p>
+
+            </div>
+
+            <div class="stat">
+
+                <h3>Nepal</h3>
+
+                <p>Our Inspiration</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     EXPERIENCE
+===================================================== -->
+
+<section class="section experience-section" id="experience">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="subtitle">
+
+                More Than Just Coffee
+
+            </span>
+
+            <h2>
+
+                Experience the
+
+                <span class="gold-text">Coffee Culture.</span>
+
+            </h2>
+
+            <p>
+
+                A beautiful place to relax, connect,
+
+                work, and enjoy the warmth of a good cup.
+
+            </p>
+
+        </div>
+
+        <div class="experience-grid">
+
+            <div class="experience-card">
+
+                <div class="experience-icon">
+
+                    <i class="fa-solid fa-mug-hot"></i>
+
+                </div>
+
+                <h3>Specialty Coffee</h3>
+
+                <p>
+
+                    Explore a selection of espresso-based
+
+                    drinks, signature beverages, and
+
+                    carefully prepared coffee.
+
+                </p>
+
+            </div>
+
+            <div class="experience-card">
+
+                <div class="experience-icon">
+
+                    <i class="fa-solid fa-mountain-sun"></i>
+
+                </div>
+
+                <h3>Himalayan Atmosphere</h3>
+
+                <p>
+
+                    Enjoy a warm café atmosphere inspired
+
+                    by the peaceful beauty and natural
+
+                    landscapes of Nepal.
+
+                </p>
+
+            </div>
+
+            <div class="experience-card">
+
+                <div class="experience-icon">
+
+                    <i class="fa-solid fa-people-group"></i>
+
+                </div>
+
+                <h3>Community & Friends</h3>
+
+                <p>
+
+                    Meet friends, share conversations,
+
+                    work on ideas, and create memories
+
+                    over your favourite coffee.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     SIGNATURE COFFEE
+===================================================== -->
+
+<section class="section signature-section">
+
+    <div class="container">
+
+        <div class="signature-grid">
+
+            <div class="signature-image">
+
+                <img
+
+                    src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=85"
+
+                    alt="Signature coffee"
+
+                >
+
+            </div>
+
+            <div class="signature-content">
+
+                <span class="small-label">
+
+                    OUR SIGNATURE EXPERIENCE
+
+                </span>
+
+                <h2>
+
+                    The Mountain
+
+                    <span class="gold-text">Soul Latte.</span>
+
+                </h2>
+
+                <p>
+
+                    Inspired by the calm and warmth of the
+
+                    Himalayan mornings, our signature latte
+
+                    combines rich espresso with silky milk
+
+                    and a special house-inspired flavour.
+
+                </p>
+
+                <div class="signature-price">
+
+                    Rs. 320
+
+                </div>
+
+                <button class="btn" id="signatureOrder">
+
+                    Add To Your Basket
+
+                    <i class="fa-solid fa-bag-shopping"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     GALLERY
+===================================================== -->
+
+<section class="section gallery-section" id="gallery">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="subtitle">
+
+                Moments at blooms_coffee
+
+            </span>
+
+            <h2>
+
+                Coffee, Mountains &
+
+                <span class="gold-text">Memories.</span>
+
+            </h2>
+
+            <p>
+
+                A little glimpse into our world
+
+                of coffee and Himalayan inspiration.
+
+            </p>
+
+        </div>
+
+        <div class="gallery-grid">
+
+            <div class="gallery-item">
+
+                <img
+
+                    src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=85"
+
+                    alt="Beautiful cafe interior"
+
+                    loading="lazy"
+
+                >
+
+            </div>
+
+            <div class="gallery-item">
+
+                <img
+
+                    src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=85"
+
+                    alt="Coffee on a table"
+
+                    loading="lazy"
+
+                >
+
+            </div>
+
+            <div class="gallery-item">
+
+                <img
+
+                    src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=700&q=85"
+
+                    alt="Cafe atmosphere"
+
+                    loading="lazy"
+
+                >
+
+            </div>
+
+            <div class="gallery-item">
+
+                <img
+
+                    src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=700&q=85"
+
+                    alt="Fresh coffee"
+
+                    loading="lazy"
+
+                >
+
+            </div>
+
+            <div class="gallery-item">
+
+                <img
+
+                    src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=85"
+
+                    alt="Espresso coffee"
+
+                    loading="lazy"
+
+                >
+
+            </div>
+
+            <div class="gallery-item">
+
+                <img
+
+                    src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=85"
+
+                    alt="Latte coffee"
+
+                    loading="lazy"
+
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     CUSTOMER REVIEWS
+===================================================== -->
+
+<section class="section testimonials">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="subtitle">
+
+                Words From Our Guests
+
+            </span>
+
+            <h2>
+
+                Every Cup Has a
+
+                <span class="gold-text">Story.</span>
+
+            </h2>
+
+            <p>
+
+                Coffee tastes even better when shared
+
+                with wonderful people.
+
+            </p>
+
+        </div>
+
+        <div class="testimonial-grid">
+
+            <div class="testimonial-card">
+
+                <div class="testimonial-stars">
+
+                    ★★★★★
+
+                </div>
+
+                <blockquote>
+
+                    "A beautiful coffee experience!
+
+                    The cappuccino was smooth, the atmosphere
+
+                    was warm, and the Himalayan theme
+
+                    made it special."
+
+                </blockquote>
+
+                <div class="customer">
+
+                    <div class="customer-avatar">S</div>
+
+                    <div>
+
+                        <strong>Samir K.</strong>
+
+                        <small>Coffee Lover</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="testimonial-card">
+
+                <div class="testimonial-stars">
+
+                    ★★★★★
+
+                </div>
+
+                <blockquote>
+
+                    "I absolutely love their Americano.
+
+                    It has a wonderful flavour, and the
+
+                    café is a perfect place to relax
+
+                    with friends."
+
+                </blockquote>
+
+                <div class="customer">
+
+                    <div class="customer-avatar">A</div>
+
+                    <div>
+
+                        <strong>Anisha R.</strong>
+
+                        <small>Regular Guest</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="testimonial-card">
+
+                <div class="testimonial-stars">
+
+                    ★★★★★
+
+                </div>
+
+                <blockquote>
+
+                    "The Doppio is amazing!
+
+                    Great coffee, friendly service,
+
+                    and a lovely atmosphere.
+
+                    Definitely coming back."
+
+                </blockquote>
+
+                <div class="customer">
+
+                    <div class="customer-avatar">R</div>
+
+                    <div>
+
+                        <strong>Rohan P.</strong>
+
+                        <small>Espresso Fan</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     NEWSLETTER
+===================================================== -->
+
+<section class="newsletter">
+
+    <div class="container">
+
+        <div class="newsletter-inner">
+
+            <div class="newsletter-content">
+
+                <span class="small-label">
+
+                    STAY CONNECTED
+
+                </span>
+
+                <h2>
+
+                    A little coffee in your inbox.
+
+                </h2>
+
+                <p>
+
+                    Get café updates, new drinks,
+
+                    and special offers.
+
+                </p>
+
+            </div>
+
+            <form class="newsletter-form" id="newsletterForm">
+
+                <input
+
+                    type="email"
+
+                    id="newsletterEmail"
+
+                    placeholder="Enter your email address"
+
+                    required
+
+                >
+
+                <button type="submit">
+
+                    SUBSCRIBE
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     CONTACT
+===================================================== -->
+
+<section class="section contact-section" id="contact">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="subtitle">
+
+                Let's Have A Coffee
+
+            </span>
+
+            <h2>
+
+                Come Say
+
+                <span class="gold-text">Hello.</span>
+
+            </h2>
+
+            <p>
+
+                Have a question, want to visit,
+
+                or planning a coffee gathering?
+
+                We would love to hear from you.
+
+            </p>
+
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-info">
+
+                <h3>Get In Touch</h3>
+
+                <p>
+
+                    We believe every great conversation
+
+                    deserves a good cup of coffee.
+
+                    Reach out and connect with us.
+
+                </p>
+
+                <div class="contact-detail">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <div>
+
+                        <strong>Our Location</strong>
+
+                        <span>Himalayan Nepal</span>
+
+                    </div>
+
+                </div>
+
+                <div class="contact-detail">
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    <div>
+
+                        <strong>Phone Number</strong>
+
+                        <span>+977 9800000000</span>
+
+                    </div>
+
+                </div>
+
+                <div class="contact-detail">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <div>
+
+                        <strong>Email Address</strong>
+
+                        <span>hello@bloomscoffee.com</span>
+
+                    </div>
+
+                </div>
+
+                <div class="contact-detail">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                    <div>
+
+                        <strong>Opening Hours</strong>
+
+                        <span>Every Day: 8 AM - 8 PM</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <form class="contact-form" id="contactForm">
+
+                <h3>Send Us A Message</h3>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="contactName">YOUR NAME</label>
+
+                        <input
+
+                            type="text"
+
+                            id="contactName"
+
+                            placeholder="Your full name"
+
+                            required
+
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="contactEmail">YOUR EMAIL</label>
+
+                        <input
+
+                            type="email"
+
+                            id="contactEmail"
+
+                            placeholder="Your email"
+
+                            required
+
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="contactSubject">SUBJECT</label>
+
+                    <select id="contactSubject" required>
+
+                        <option value="">Choose a subject</option>
+
+                        <option>General Inquiry</option>
+
+                        <option>Coffee Order</option>
+
+                        <option>Event Booking</option>
+
+                        <option>Feedback</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="contactMessage">YOUR MESSAGE</label>
+
+                    <textarea
+
+                        id="contactMessage"
+
+                        placeholder="Write your message here..."
+
+                        required
+
+                    ></textarea>
+
+                </div>
+
+                <button class="btn" type="submit">
+
+                    Send Message
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-main">
+
+            <div class="footer-about">
+
+                <a href="#home" class="logo">
+
+                    <div class="logo-icon">
+
+                        <i class="fa-solid fa-mug-hot"></i>
+
+                    </div>
+
+                    <div>
+
+                        <div class="logo-text">
+
+                            blooms<span>_coffee</span>
+
+                        </div>
+
+                        <small>Himalayan Coffee Culture</small>
+
+                    </div>
+
+                </a>
+
+                <p>
+
+                    Bringing the warmth of Himalayan
+
+                    hospitality and the beautiful world
+
+                    of coffee together, one cup at a time.
+
+                </p>
+
+                <div class="social-links">
+
+                    <a href="#" aria-label="Facebook">
+
+                        <i class="fa-brands fa-facebook-f"></i>
+
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+
+                        <i class="fa-brands fa-instagram"></i>
+
+                    </a>
+
+                    <a href="#" aria-label="TikTok">
+
+                        <i class="fa-brands fa-tiktok"></i>
+
+                    </a>
+
+                    <a href="#" aria-label="YouTube">
+
+                        <i class="fa-brands fa-youtube"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h4>Quick Links</h4>
+
+                <a href="#home">Home</a>
+
+                <a href="#about">About Us</a>
+
+                <a href="#menu">Coffee Menu</a>
+
+                <a href="#origin">Our Origin</a>
+
+                <a href="#gallery">Gallery</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h4>Our Coffee</h4>
+
+                <a href="#menu">Americano</a>
+
+                <a href="#menu">Cappuccino</a>
+
+                <a href="#menu">Doppio</a>
+
+                <a href="#menu">Lungo</a>
+
+                <a href="#menu">Espresso</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h4>Contact Us</h4>
+
+                <p>Nepal, Himalayas</p>
+
+                <p>+977 9800000000</p>
+
+                <p>hello@bloomscoffee.com</p>
+
+                <p>8 AM - 8 PM</p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <span>
+
+                © 2026 blooms_coffee. All Rights Reserved.
+
+            </span>
+
+            <span>
+
+                Crafted with <i class="fa-solid fa-heart gold-text"></i>
+
+                in Nepal.
+
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- =====================================================
+     SHOPPING CART OVERLAY
+===================================================== -->
+
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<!-- CART PANEL -->
+
+<aside class="cart-panel" id="cartPanel">
+
+    <div class="cart-header">
+
+        <h3>Your Coffee Basket</h3>
+
+        <button class="close-cart" id="closeCart">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+    <div class="cart-items" id="cartItems">
+
+        <div class="cart-empty">
+
+            <i class="fa-solid fa-mug-hot"></i>
+
+            <p>Your basket is waiting for coffee.</p>
+
+        </div>
+
+    </div>
+
+    <div class="cart-bottom">
+
+        <div class="cart-total">
+
+            <span>Total Amount</span>
+
+            <span id="cartTotal">Rs. 0</span>
+
+        </div>
+
+        <button class="btn" id="checkoutBtn">
+
+            Order Through WhatsApp
+
+            <i class="fa-brands fa-whatsapp"></i>
+
+        </button>
+
+    </div>
+
+</aside>
+
+<!-- =====================================================
+     SEARCH MODAL
+===================================================== -->
+
+<div class="search-modal" id="searchModal">
+
+    <div class="search-inner">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+
+            type="search"
+
+            id="globalSearch"
+
+            placeholder="Search coffee..."
+
+        >
+
+        <button class="search-close" id="closeSearch">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+     BACK TO TOP
+===================================================== -->
+
+<button class="back-to-top" id="backToTop"
+        aria-label="Back to top">
+
+    <i class="fa-solid fa-arrow-up"></i>
+
+</button>
+
+<!-- TOAST -->
+
+<div class="toast" id="toast"></div>
+
+<!-- =====================================================
+     JAVASCRIPT AND JQUERY
+===================================================== -->
+
+<script>
+
+/* =====================================================
+   01. DOCUMENT READY
+===================================================== */
+
+$(document).ready(function() {
+
+    console.log("Welcome to blooms_coffee!");
+
+    /* =================================================
+       02. VARIABLES
+    ================================================= */
+
+    let cart = [];
+
+    let toastTimer;
+
+    let activeFilter = "all";
+
+    /* =================================================
+       03. TOAST NOTIFICATION
+    ================================================= */
+
+    function showToast(message) {
+
+        $("#toast")
+
+            .text(message)
+
+            .addClass("show");
+
+        clearTimeout(toastTimer);
+
+        toastTimer = setTimeout(function() {
+
+            $("#toast").removeClass("show");
+
+        }, 2500);
+
+    }
+
+    /* =================================================
+       04. NAVIGATION
+    ================================================= */
+
+    $("#menuBtn").click(function() {
+
+        $("#navLinks").toggleClass("open");
+
+        let icon = $(this).find("i");
+
+        if ($("#navLinks").hasClass("open")) {
+
+            icon.removeClass("fa-bars");
+
+            icon.addClass("fa-xmark");
+
+        } else {
+
+            icon.removeClass("fa-xmark");
+
+            icon.addClass("fa-bars");
+
+        }
+
+    });
+
+    /* CLOSE MOBILE MENU */
+
+    $("#navLinks a").click(function() {
+
+        $("#navLinks").removeClass("open");
+
+        $("#menuBtn i")
+
+            .removeClass("fa-xmark")
+
+            .addClass("fa-bars");
+
+    });
+
+    /* ACTIVE NAVIGATION */
+
+    $("#navLinks a").click(function() {
+
+        $("#navLinks a").removeClass("active");
+
+        $(this).addClass("active");
+
+    });
+
+    /* =================================================
+       05. CART FUNCTIONS
+    ================================================= */
+
+    function addToCart(product) {
+
+        let existing = cart.find(function(item) {
+
+            return item.name === product.name;
+
+        });
+
+        if (existing) {
+
+            existing.qty++;
+
+        } else {
+
+            cart.push({
+
+                name: product.name,
+
+                price: product.price,
+
+                image: product.image,
+
+                qty: 1
+
+            });
+
+        }
+
+        renderCart();
+
+        showToast(product.name + " added to your basket!");
+
+    }
+
+    /* =================================================
+       06. PRODUCT ADD BUTTONS
+    ================================================= */
+
+    $(".add-cart").click(function() {
+
+        let button = $(this);
+
+        let product = {
+
+            name: button.data("name"),
+
+            price: Number(button.data("price")),
+
+            image: button.data("image")
+
+        };
+
+        addToCart(product);
+
+    });
+
+    /* =================================================
+       07. SIGNATURE PRODUCT
+    ================================================= */
+
+    $("#signatureOrder").click(function() {
+
+        addToCart({
+
+            name: "Mountain Soul Latte",
+
+            price: 320,
+
+            image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=300&q=80"
+
+        });
+
+    });
+
+    /* =================================================
+       08. RENDER CART
+    ================================================= */
+
+    function renderCart() {
+
+        let total = 0;
+
+        let count = 0;
+
+        cart.forEach(function(item) {
+
+            total += item.price * item.qty;
+
+            count += item.qty;
+
+        });
+
+        $("#cartCount").text(count);
+
+        $("#cartTotal").text(
+
+            "Rs. " + total.toLocaleString("en-IN")
+
+        );
+
+        if (cart.length === 0) {
+
+            $("#cartItems").html(`
+
+                <div class="cart-empty">
+
+                    <i class="fa-solid fa-mug-hot"></i>
+
+                    <p>Your basket is waiting for coffee.</p>
+
+                </div>
+
+            `);
+
+            return;
+
+        }
+
+        let html = "";
+
+        cart.forEach(function(item, index) {
+
+            html += `
+
+                <div class="cart-item">
+
+                    <img src="${item.image}" alt="${item.name}">
+
+                    <div>
+
+                        <h4>${item.name}</h4>
+
+                        <small>
+
+                            Rs. ${item.price.toLocaleString("en-IN")}
+
+                        </small>
+
+                        <div class="quantity-control">
+
+                            <button
+
+                                class="qty-minus"
+
+                                data-index="${index}">
+
+                                -
+
+                            </button>
+
+                            <span>${item.qty}</span>
+
+                            <button
+
+                                class="qty-plus"
+
+                                data-index="${index}">
+
+                                +
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <button
+
+                        class="remove-item"
+
+                        data-index="${index}">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                    </button>
+
+                </div>
+
+            `;
+
+        });
+
+        $("#cartItems").html(html);
+
+    }
+
+    /* =================================================
+       09. INCREASE QUANTITY
+    ================================================= */
+
+    $("#cartItems").on("click", ".qty-plus", function() {
+
+        let index = Number($(this).data("index"));
+
+        cart[index].qty++;
+
+        renderCart();
+
+    });
+
+    /* =================================================
+       10. DECREASE QUANTITY
+    ================================================= */
+
+    $("#cartItems").on("click", ".qty-minus", function() {
+
+        let index = Number($(this).data("index"));
+
+        cart[index].qty--;
+
+        if (cart[index].qty <= 0) {
+
+            cart.splice(index, 1);
+
+        }
+
+        renderCart();
+
+    });
+
+    /* =================================================
+       11. REMOVE PRODUCT
+    ================================================= */
+
+    $("#cartItems").on("click", ".remove-item", function() {
+
+        let index = Number($(this).data("index"));
+
+        let name = cart[index].name;
+
+        cart.splice(index, 1);
+
+        renderCart();
+
+        showToast(name + " removed from basket.");
+
+    });
+
+    /* =================================================
+       12. OPEN CART
+    ================================================= */
+
+    function openCart() {
+
+        $("#cartPanel").addClass("open");
+
+        $("#cartOverlay").addClass("show");
+
+        $("body").addClass("no-scroll");
+
+    }
+
+    $("#cartBtn").click(function() {
+
+        openCart();
+
+    });
+
+    /* =================================================
+       13. CLOSE CART
+    ================================================= */
+
+    function closeCart() {
+
+        $("#cartPanel").removeClass("open");
+
+        $("#cartOverlay").removeClass("show");
+
+        $("body").removeClass("no-scroll");
+
+    }
+
+    $("#closeCart").click(closeCart);
+
+    $("#cartOverlay").click(closeCart);
+
+    /* =================================================
+       14. WHATSAPP CHECKOUT
+    ================================================= */
+
+    $("#checkoutBtn").click(function() {
+
+        if (cart.length === 0) {
+
+            showToast("Your basket is empty!");
+
+            return;
+
+        }
+
+        let message = "Hello blooms_coffee!%0A";
+
+        message += "I would like to order:%0A%0A";
+
+        let total = 0;
+
+        cart.forEach(function(item) {
+
+            let subtotal = item.price * item.qty;
+
+            total += subtotal;
+
+            message +=
+
+                item.name +
+
+                " x " +
+
+                item.qty +
+
+                " = Rs. " +
+
+                subtotal +
+
+                "%0A";
+
+        });
+
+        message += "%0ATotal: Rs. " + total;
+
+        /* CHANGE THIS NUMBER TO YOUR REAL WHATSAPP NUMBER */
+
+        let phone = "9779800000000";
+
+        let url =
+
+            "https://wa.me/" +
+
+            phone +
+
+            "?text=" +
+
+            message;
+
+        window.open(url, "_blank");
+
+    });
+
+    /* =================================================
+       15. PRODUCT CATEGORY FILTER
+    ================================================= */
+
+    $(".filter-btn").click(function() {
+
+        let filter = $(this).data("filter");
+
+        activeFilter = filter;
+
+        $(".filter-btn").removeClass("active");
+
+        $(this).addClass("active");
+
+        applyFilters();
+
+    });
+
+    /* =================================================
+       16. PRODUCT SEARCH AND FILTER
+    ================================================= */
+
+    function applyFilters() {
+
+        let query = $("#coffeeSearch").val()
+
+            .toLowerCase()
+
+            .trim();
+
+        $(".coffee-card").each(function() {
+
+            let category = $(this).data("category");
+
+            let name = $(this).data("name");
+
+            let categoryMatch =
+
+                activeFilter === "all" ||
+
+                category === activeFilter;
+
+            let searchMatch =
+
+                name.includes(query);
+
+            $(this).toggle(
+
+                categoryMatch && searchMatch
+
+            );
+
+        });
+
+    }
+
+    $("#coffeeSearch").on("input", function() {
+
+        applyFilters();
+
+    });
+
+    /* =================================================
+       17. GLOBAL SEARCH
+    ================================================= */
+
+    $("#searchBtn").click(function() {
+
+        $("#searchModal").addClass("open");
+
+        $("#globalSearch").focus();
+
+    });
+
+    $("#closeSearch").click(function() {
+
+        $("#searchModal").removeClass("open");
+
+    });
+
+    $("#globalSearch").on("input", function() {
+
+        let query = $(this).val().toLowerCase().trim();
+
+        $("#coffeeSearch").val(query);
+
+        activeFilter = "all";
+
+        $(".filter-btn").removeClass("active");
+
+        $('.filter-btn[data-filter="all"]')
+
+            .addClass("active");
+
+        applyFilters();
+
+        if (query.length > 0) {
+
+            $("#searchModal").removeClass("open");
+
+            $("#menu")[0].scrollIntoView({
+
+                behavior: "smooth"
+
+            });
+
+        }
+
+    });
+
+    /* =================================================
+       18. NEWSLETTER
+    ================================================= */
+
+    $("#newsletterForm").submit(function(event) {
+
+        event.preventDefault();
+
+        let email = $("#newsletterEmail").val().trim();
+
+        if (email !== "") {
+
+            showToast(
+
+                "Thank you! Welcome to blooms_coffee."
+
+            );
+
+            this.reset();
+
+        }
+
+    });
+
+    /* =================================================
+       19. CONTACT FORM
+    ================================================= */
+
+    $("#contactForm").submit(function(event) {
+
+        event.preventDefault();
+
+        let name = $("#contactName").val().trim();
+
+        let email = $("#contactEmail").val().trim();
+
+        let subject = $("#contactSubject").val();
+
+        let message = $("#contactMessage").val().trim();
+
+        if (!name || !email || !subject || !message) {
+
+            showToast("Please complete all fields.");
+
+            return;
+
+        }
+
+        let body =
+
+            "Hello blooms_coffee,%0A%0A" +
+
+            "Name: " + encodeURIComponent(name) +
+
+            "%0AEmail: " + encodeURIComponent(email) +
+
+            "%0ASubject: " + encodeURIComponent(subject) +
+
+            "%0AMessage: " + encodeURIComponent(message);
+
+        window.location.href =
+
+            "mailto:hello@bloomscoffee.com?subject=" +
+
+            encodeURIComponent(subject) +
+
+            "&body=" +
+
+            body;
+
+        showToast("Opening your email application...");
+
+    });
+
+    /* =================================================
+       20. BACK TO TOP
+    ================================================= */
+
+    $(window).scroll(function() {
+
+        if ($(this).scrollTop() > 400) {
+
+            $("#backToTop").addClass("show");
+
+        } else {
+
+            $("#backToTop").removeClass("show");
+
+        }
+
+    });
+
+    $("#backToTop").click(function() {
+
+        $("html, body").animate({
+
+            scrollTop: 0
+
+        }, 700);
+
+    });
+
+    /* =================================================
+       21. ESCAPE KEY
+    ================================================= */
+
+    $(document).keydown(function(event) {
+
+        if (event.key === "Escape") {
+
+            closeCart();
+
+            $("#searchModal").removeClass("open");
+
+            $("#navLinks").removeClass("open");
+
+        }
+
+    });
+
+    /* =================================================
+       22. INITIALIZE WEBSITE
+    ================================================= */
+
+    renderCart();
+
+    console.log("blooms_coffee website initialized.");
+
+});
+
+/* =====================================================
+   END OF JAVASCRIPT
+===================================================== */
+
+</script>
+
+</body>
+
+</html>
